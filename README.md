@@ -1,7 +1,7 @@
 # engineer-designer-bridge
 
-エンジニアとデザイナーの意思疎通を、AI（Claude）による双方向の変換で支える対話ブリッジです。
-相談を Issue として書くと、GitHub Actions が Claude API を呼び出し、相手の職種に伝わる形に変換してコメントで返します。
+エンジニアとデザイナーの意思疎通を、AI（Claude または Gemini）による双方向の変換で支える対話ブリッジです。
+相談を Issue として書くと、GitHub Actions が Claude API または Gemini API を呼び出し、相手の職種に伝わる形に変換してコメントで返します。
 
 ## なぜ必要か
 
@@ -29,8 +29,9 @@
 
 ## セットアップ
 
-1. Settings → Secrets and variables → Actions で、Secret `ANTHROPIC_API_KEY` を登録します。
-2. 使用モデルを変える場合は、同じ画面の Variables に `CLAUDE_MODEL` を登録します（既定は `claude-sonnet-5-5`）。
+1. Settings → Secrets and variables → Actions で、Secret `ANTHROPIC_API_KEY` か `GEMINI_API_KEY` のどちらかを登録します。
+   - 両方を登録した場合は Claude を使います。Gemini を使うときは、Variables に `LLM_PROVIDER` = `gemini` を登録します。
+2. 使用モデルを変える場合は、Variables に `CLAUDE_MODEL`（既定は `claude-sonnet-5-5`）または `GEMINI_MODEL`（既定は `gemini-3.8-flash`）を登録します。
 3. デモページを公開する場合は、Settings → Pages で `main` ブランチの `/docs` を指定します。
 
 API 利用料を守るため、変換が動くのはリポジトリのオーナー・メンバー・コラボレーターが立てた Issue だけです。
@@ -40,7 +41,7 @@ API 利用料を守るため、変換が動くのはリポジトリのオーナ�
 ```
 .github/ISSUE_TEMPLATE/   相談の入力書式（2 方向）
 .github/workflows/        Issue 作成時に変換を実行
-scripts/bridge.mjs        Claude API の呼び出しとコメント投稿
+scripts/bridge.mjs        Claude / Gemini API の呼び出しとコメント投稿
 prompts/                  変換方向ごとの指示文
 docs/glossary.md          用語の対訳表（変換時に参照）
 docs/index.html           デモページ
