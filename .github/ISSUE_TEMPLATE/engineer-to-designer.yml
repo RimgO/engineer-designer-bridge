@@ -1,0 +1,29 @@
+name: エンジニア → デザイナー
+description: 技術的な制約を、体験への影響と選択肢に変換します
+title: "[E2D] "
+body:
+  - type: input
+    id: target
+    attributes:
+      label: 対象の画面・機能
+    validations:
+      required: true
+  - type: textarea
+    id: constraint
+    attributes:
+      label: 技術的な制約・懸念
+      description: 専門用語のままで構いません。
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: なぜ難しいのか
+  - type: textarea
+    id: options
+    attributes:
+      label: 考えられる代替案と工数感
+  - type: textarea
+    id: ask
+    attributes:
+      label: デザイナーに決めてほしいこと
