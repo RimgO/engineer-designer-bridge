@@ -1,0 +1,35 @@
+name: デザイナー → エンジニア
+description: デザインの意図を、実装仕様と確認事項に変換します
+title: "[D2E] "
+body:
+  - type: input
+    id: target
+    attributes:
+      label: 対象の画面・機能
+    validations:
+      required: true
+  - type: textarea
+    id: intent
+    attributes:
+      label: デザインの意図
+      description: 誰に、どんな場面で、どう感じてほしいか。感覚的な言葉のままで構いません。
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: デザインへのリンク
+      description: Figma などの URL（任意）
+  - type: textarea
+    id: must
+    attributes:
+      label: 譲れない点
+  - type: textarea
+    id: flexible
+    attributes:
+      label: 調整してよい点
+  - type: textarea
+    id: worry
+    attributes:
+      label: 気になっていること
+      description: 実装できるか不安な箇所など
